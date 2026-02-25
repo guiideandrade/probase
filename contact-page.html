@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Contact Support — ProBase Knowledge Base</title>
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=yes"/>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="https://s3.amazonaws.com/assets.helpjuice.com/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="https://helpjuice-static.s3.amazonaws.com/assets.helpjuice.com/country-flags/flags.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/imageviewer/1.1.0/viewer.min.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Theme CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Feedback Modal -->
+  <link rel="stylesheet" href="/feedbacks.css">
+  <script src="/feedbacks.js" defer></script>
+
+  <!-- Public view JS/CSS -->
+  <link rel="stylesheet" href="/knowledgebase.css">
+  <script src="/knowledgebase.js" defer></script>
+
+  <script>const enabledAISearch = undefined;</script>
+</head>
+
+<body class="new-theme contact_us fontfix">
+
+<!-- ═══════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════ -->
+<header class="header">
+  <div class="container container--wide header__inner">
+    <div class="header__left">
+      <a class="header__logo" href="home-page.html">
+        <div class="header__logo-icon">P</div>
+        <span>ProBase</span>
+      </a>
+      <nav>
+        <ul class="header__nav">
+          <li><a class="header__nav-item" href="home-page.html">Home</a></li>
+          <li><a class="header__nav-item" href="category-page.html">Products</a></li>
+          <li><a class="header__nav-item" href="article-page.html">Guides</a></li>
+          <li><a class="header__nav-item" href="author-page.html">Experts</a></li>
+          <li><a class="header__nav-item active" href="contact-page.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__right">
+      <button class="header__search-trigger" onclick="helpjuice_probase_open_search()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Search docs...</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <select class="lang-selector">
+        <option>EN</option>
+        <option>ES</option>
+        <option>PT</option>
+        <option>DE</option>
+      </select>
+      <button class="theme-toggle" onclick="helpjuice_probase_toggle_theme()" aria-label="Toggle theme">
+        <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="profile-btn">GS</div>
+      <button class="mobile-nav-toggle" onclick="helpjuice_probase_toggle_mobile_nav()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav__overlay" onclick="helpjuice_probase_toggle_mobile_nav()"></div>
+  <div class="mobile-nav__drawer">
+    <div class="mobile-nav__close" onclick="helpjuice_probase_toggle_mobile_nav()">✕</div>
+    <ul class="mobile-nav__items">
+      <li><a class="mobile-nav__item" href="home-page.html">Home</a></li>
+      <li><a class="mobile-nav__item" href="category-page.html">Products</a></li>
+      <li><a class="mobile-nav__item" href="article-page.html">Guides</a></li>
+      <li><a class="mobile-nav__item" href="author-page.html">Experts</a></li>
+      <li><a class="mobile-nav__item active" href="contact-page.html">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="search-modal" id="searchModal">
+  <div class="search-modal__overlay" onclick="helpjuice_probase_close_search()"></div>
+  <div class="search-modal__content">
+    <div class="search-modal__input-wrapper">
+      <svg class="search-modal__input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-modal__input" type="text" placeholder="Search articles, guides, products..." autofocus>
+      <span class="search-modal__esc">ESC</span>
+    </div>
+    <div class="search-modal__results">
+      <a class="search-modal__result" href="article-page.html">
+        <svg class="search-modal__result-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <div>
+          <div class="search-modal__result-title">How to set up your X-Series display</div>
+          <div class="search-modal__result-cat">Getting Started · TVs</div>
+        </div>
+      </a>
+    </div>
+    <div class="search-modal__footer">
+      <span><kbd>↑↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Open</span>
+      <span><kbd>esc</kbd> Close</span>
+    </div>
+  </div>
+</div>
+
+<!-- Required Search Structure -->
+<div class="search-container">
+  <form class="search_block" autocomplete="off">
+    <input id="search" name="search" type="text" autocomplete="off" placeholder="Search..."/>
+  </form>
+  <article id="search_results">
+    <div id="results" class="hidden">
+      <ul class="search-results"></ul>
+    </div>
+    <div class="hidden" id="no-results">
+      <div class="contact_form">
+        <form accept-charset="UTF-8" action="/questions" method="post">
+          <legend>Sorry, we didn't find any relevant articles.</legend>
+          <p>Please fill out the contact form and we will reply as soon as possible.</p>
+          <input placeholder="Your email" class="email" type="email" name="question[email]" required>
+          <input placeholder="Your question" type="text" class="message" name="question[name]" required>
+          <textarea placeholder="Description" class="message" name="question[description]"></textarea>
+          <input type="submit" value="Contact Support">
+        </form>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN CONTENT
+     ═══════════════════════════════════════ -->
+<main class="main">
+  <article id="page_content">
+    <div class="contact-page">
+      <div class="breadcrumbs">
+        <a href="home-page.html">Home</a>
+        <span class="breadcrumbs__sep">›</span>
+        <span class="breadcrumbs__current">Contact Support</span>
+      </div>
+
+      <div class="contact-header">
+        <h1 class="contact-header__title">Contact Support</h1>
+        <p class="contact-header__text">Can't find the answer in our knowledge base? Our product specialists are ready to help.</p>
+      </div>
+
+      <form action="thanks-page.html" method="get">
+        <div class="form-group">
+          <label class="form-label">Full Name <span>*</span></label>
+          <input class="form-input" type="text" placeholder="Enter your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address <span>*</span></label>
+          <input class="form-input" type="email" placeholder="you@example.com" required>
+          <div class="form-hint">We'll send your ticket confirmation here.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Product Category</label>
+          <select class="form-select">
+            <option value="">Select a category...</option>
+            <option>Smart TVs</option>
+            <option>Sound Systems</option>
+            <option>Mobile Devices</option>
+            <option>Home Appliances</option>
+            <option>Gaming & Display</option>
+            <option>Firmware & Software</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Model Number</label>
+          <input class="form-input" type="text" placeholder="e.g. XS-65A2">
+          <div class="form-hint">Found on the back panel or in Settings → About.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Subject <span>*</span></label>
+          <input class="form-input" type="text" placeholder="Brief description of your issue" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description <span>*</span></label>
+          <textarea class="form-textarea" placeholder="Describe your issue in detail. Include any error messages, steps you've tried, and when the issue started." required></textarea>
+        </div>
+        <div class="form-group error">
+          <label class="form-label">Attachment (example error state)</label>
+          <input class="form-input" type="text" placeholder="file.png">
+          <div class="form-error">File size exceeds 10MB limit. Please choose a smaller file.</div>
+        </div>
+
+        <div class="captcha-placeholder">
+          🤖 CAPTCHA verification will appear here
+        </div>
+
+        <button class="btn btn--primary btn--lg" type="submit" style="width:100%;justify-content:center;">Submit Support Request</button>
+      </form>
+
+      <div class="support-info">
+        <div>
+          <div class="support-info__item-title">💬 Live Chat</div>
+          <div class="support-info__item-text">Mon–Fri, 9am–6pm EST. Average response: 2 min.</div>
+        </div>
+        <div>
+          <div class="support-info__item-title">📞 Phone Support</div>
+          <div class="support-info__item-text">1-800-PRO-BASE. Available 24/7 for urgent issues.</div>
+        </div>
+        <div>
+          <div class="support-info__item-title">📧 Email</div>
+          <div class="support-info__item-text">support@probase.com. Response within 24 hours.</div>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">
+          <div class="header__logo-icon" style="width:24px;height:24px;font-size:.65rem;">P</div>
+          ProBase
+        </div>
+        <p class="footer__brand-text">Your complete product knowledge center. Find setup guides, troubleshooting help, and expert tips for every product in the lineup.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Products</div>
+        <ul class="footer__links">
+          <li><a href="category-page.html">Smart TVs</a></li>
+          <li><a href="category-page.html">Sound Systems</a></li>
+          <li><a href="category-page.html">Mobile Devices</a></li>
+          <li><a href="category-page.html">Home Appliances</a></li>
+          <li><a href="category-page.html">Gaming & Display</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <ul class="footer__links">
+          <li><a href="contact-page.html">Contact Us</a></li>
+          <li><a href="#">Service Centers</a></li>
+          <li><a href="#">Warranty Info</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Downloads</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <ul class="footer__links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Developer API</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 ProBase. All rights reserved.</span>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/imageviewer/1.1.0/viewer.min.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

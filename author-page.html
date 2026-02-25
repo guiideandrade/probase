@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <title>Marcus Rivera — ProBase Knowledge Base</title>
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=yes"/>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="https://s3.amazonaws.com/assets.helpjuice.com/fontawesome/css/all.min.css" />
+  <link rel="stylesheet" href="https://helpjuice-static.s3.amazonaws.com/assets.helpjuice.com/country-flags/flags.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/imageviewer/1.1.0/viewer.min.css" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Theme CSS -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Feedback Modal -->
+  <link rel="stylesheet" href="/feedbacks.css">
+  <script src="/feedbacks.js" defer></script>
+
+  <!-- Public view JS/CSS -->
+  <link rel="stylesheet" href="/knowledgebase.css">
+  <script src="/knowledgebase.js" defer></script>
+
+  <script>const enabledAISearch = undefined;</script>
+</head>
+
+<body class="new-theme author_page fontfix">
+
+<!-- ═══════════════════════════════════════
+     HEADER
+     ═══════════════════════════════════════ -->
+<header class="header">
+  <div class="container container--wide header__inner">
+    <div class="header__left">
+      <a class="header__logo" href="home-page.html">
+        <div class="header__logo-icon">P</div>
+        <span>ProBase</span>
+      </a>
+      <nav>
+        <ul class="header__nav">
+          <li><a class="header__nav-item" href="home-page.html">Home</a></li>
+          <li><a class="header__nav-item" href="category-page.html">Products</a></li>
+          <li><a class="header__nav-item" href="article-page.html">Guides</a></li>
+          <li><a class="header__nav-item active" href="author-page.html">Experts</a></li>
+          <li><a class="header__nav-item" href="contact-page.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="header__right">
+      <button class="header__search-trigger" onclick="helpjuice_probase_open_search()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+        <span>Search docs...</span>
+        <kbd>⌘K</kbd>
+      </button>
+      <select class="lang-selector">
+        <option>EN</option>
+        <option>ES</option>
+        <option>PT</option>
+        <option>DE</option>
+      </select>
+      <button class="theme-toggle" onclick="helpjuice_probase_toggle_theme()" aria-label="Toggle theme">
+        <svg class="theme-icon-light" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        <svg class="theme-icon-dark" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+      <div class="profile-btn">GS</div>
+      <button class="mobile-nav-toggle" onclick="helpjuice_probase_toggle_mobile_nav()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav__overlay" onclick="helpjuice_probase_toggle_mobile_nav()"></div>
+  <div class="mobile-nav__drawer">
+    <div class="mobile-nav__close" onclick="helpjuice_probase_toggle_mobile_nav()">✕</div>
+    <ul class="mobile-nav__items">
+      <li><a class="mobile-nav__item" href="home-page.html">Home</a></li>
+      <li><a class="mobile-nav__item" href="category-page.html">Products</a></li>
+      <li><a class="mobile-nav__item" href="article-page.html">Guides</a></li>
+      <li><a class="mobile-nav__item active" href="author-page.html">Experts</a></li>
+      <li><a class="mobile-nav__item" href="contact-page.html">Contact</a></li>
+    </ul>
+  </div>
+</div>
+
+<!-- Search Modal -->
+<div class="search-modal" id="searchModal">
+  <div class="search-modal__overlay" onclick="helpjuice_probase_close_search()"></div>
+  <div class="search-modal__content">
+    <div class="search-modal__input-wrapper">
+      <svg class="search-modal__input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input class="search-modal__input" type="text" placeholder="Search articles, guides, products..." autofocus>
+      <span class="search-modal__esc">ESC</span>
+    </div>
+    <div class="search-modal__results">
+      <a class="search-modal__result" href="article-page.html">
+        <svg class="search-modal__result-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg>
+        <div>
+          <div class="search-modal__result-title">How to set up your X-Series display</div>
+          <div class="search-modal__result-cat">Getting Started · TVs</div>
+        </div>
+      </a>
+    </div>
+    <div class="search-modal__footer">
+      <span><kbd>↑↓</kbd> Navigate</span>
+      <span><kbd>↵</kbd> Open</span>
+      <span><kbd>esc</kbd> Close</span>
+    </div>
+  </div>
+</div>
+
+<!-- Required Search Structure -->
+<div class="search-container">
+  <form class="search_block" autocomplete="off">
+    <input id="search" name="search" type="text" autocomplete="off" placeholder="Search..."/>
+  </form>
+  <article id="search_results">
+    <div id="results" class="hidden">
+      <ul class="search-results"></ul>
+    </div>
+    <div class="hidden" id="no-results">
+      <div class="contact_form">
+        <form accept-charset="UTF-8" action="/questions" method="post">
+          <legend>Sorry, we didn't find any relevant articles.</legend>
+          <p>Please fill out the contact form and we will reply as soon as possible.</p>
+          <input placeholder="Your email" class="email" type="email" name="question[email]" required>
+          <input placeholder="Your question" type="text" class="message" name="question[name]" required>
+          <textarea placeholder="Description" class="message" name="question[description]"></textarea>
+          <input type="submit" value="Contact Support">
+        </form>
+      </div>
+    </div>
+  </article>
+</div>
+
+<!-- ═══════════════════════════════════════
+     MAIN CONTENT
+     ═══════════════════════════════════════ -->
+<main class="main">
+  <article id="page_content">
+    <div class="container">
+      <div class="breadcrumbs">
+        <a href="home-page.html">Home</a>
+        <span class="breadcrumbs__sep">›</span>
+        <a href="author-page.html">Experts</a>
+        <span class="breadcrumbs__sep">›</span>
+        <span class="breadcrumbs__current">Marcus Rivera</span>
+      </div>
+
+      <div class="author-page">
+        <div class="author-profile">
+          <div class="author-profile__avatar">MR</div>
+          <div>
+            <h1 class="author-profile__name">Marcus Rivera</h1>
+            <p class="author-profile__bio">Senior Product Specialist — Home Entertainment Division. 8+ years helping customers get the most from their products.</p>
+            <div style="display:flex;align-items:center;gap:20px;margin-top:12px;">
+              <div class="author-stats">
+                <div class="author-stat">
+                  <div class="author-stat__value">47</div>
+                  <div class="author-stat__label">Articles</div>
+                </div>
+                <div class="author-stat">
+                  <div class="author-stat__value">1.2k</div>
+                  <div class="author-stat__label">Followers</div>
+                </div>
+                <div class="author-stat">
+                  <div class="author-stat__value">89k</div>
+                  <div class="author-stat__label">Views</div>
+                </div>
+              </div>
+              <button class="follow-btn" onclick="helpjuice_probase_toggle_follow(this)">+ Follow</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+          <span class="tab active">All Articles</span>
+          <span class="tab">Most Popular</span>
+          <span class="tab">Recently Updated</span>
+        </div>
+
+        <div class="article-list">
+          <a class="article-item" href="article-page.html">
+            <div class="article-item__icon">📄</div>
+            <div class="article-item__content">
+              <div class="article-item__title">How to set up your X-Series 4K Smart TV <span class="badge badge--popular">Popular</span></div>
+              <div class="article-item__meta"><span>Smart TVs</span><span class="article-item__meta-dot"></span><span>12.4k views</span></div>
+            </div>
+            <span class="article-item__arrow">→</span>
+          </a>
+          <a class="article-item" href="article-page.html">
+            <div class="article-item__icon">📄</div>
+            <div class="article-item__content">
+              <div class="article-item__title">Connecting your soundbar via HDMI eARC</div>
+              <div class="article-item__meta"><span>Sound Systems</span><span class="article-item__meta-dot"></span><span>8.2k views</span></div>
+            </div>
+            <span class="article-item__arrow">→</span>
+          </a>
+          <a class="article-item" href="article-page.html">
+            <div class="article-item__icon">📄</div>
+            <div class="article-item__content">
+              <div class="article-item__title">Optimizing picture quality for HDR content <span class="badge badge--updated">Updated</span></div>
+              <div class="article-item__meta"><span>Picture & Sound</span><span class="article-item__meta-dot"></span><span>8.1k views</span></div>
+            </div>
+            <span class="article-item__arrow">→</span>
+          </a>
+          <a class="article-item" href="article-page.html">
+            <div class="article-item__icon">📄</div>
+            <div class="article-item__content">
+              <div class="article-item__title">Complete home theater setup: From unboxing to cinema mode</div>
+              <div class="article-item__meta"><span>Sound Systems</span><span class="article-item__meta-dot"></span><span>5.6k views</span></div>
+            </div>
+            <span class="article-item__arrow">→</span>
+          </a>
+          <a class="article-item" href="article-page.html">
+            <div class="article-item__icon">📄</div>
+            <div class="article-item__content">
+              <div class="article-item__title">Gaming mode: Achieve lowest input lag <span class="badge badge--new">New</span></div>
+              <div class="article-item__meta"><span>Gaming</span><span class="article-item__meta-dot"></span><span>3.4k views</span></div>
+            </div>
+            <span class="article-item__arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </article>
+</main>
+
+<!-- ═══════════════════════════════════════
+     FOOTER
+     ═══════════════════════════════════════ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">
+          <div class="header__logo-icon" style="width:24px;height:24px;font-size:.65rem;">P</div>
+          ProBase
+        </div>
+        <p class="footer__brand-text">Your complete product knowledge center. Find setup guides, troubleshooting help, and expert tips for every product in the lineup.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Products</div>
+        <ul class="footer__links">
+          <li><a href="category-page.html">Smart TVs</a></li>
+          <li><a href="category-page.html">Sound Systems</a></li>
+          <li><a href="category-page.html">Mobile Devices</a></li>
+          <li><a href="category-page.html">Home Appliances</a></li>
+          <li><a href="category-page.html">Gaming & Display</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Support</div>
+        <ul class="footer__links">
+          <li><a href="contact-page.html">Contact Us</a></li>
+          <li><a href="#">Service Centers</a></li>
+          <li><a href="#">Warranty Info</a></li>
+          <li><a href="#">Returns & Exchanges</a></li>
+          <li><a href="#">Downloads</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Company</div>
+        <ul class="footer__links">
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Developer API</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 ProBase. All rights reserved.</span>
+      <div class="footer__bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Settings</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Toast Container -->
+<div class="toast-container" id="toastContainer"></div>
+
+<!-- Scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/imageviewer/1.1.0/viewer.min.js" crossorigin="anonymous"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
